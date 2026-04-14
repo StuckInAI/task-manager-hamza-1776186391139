@@ -35,14 +35,14 @@ export default function TodoItem({ todo, onToggle, onDelete, onEdit }: TodoItemP
   };
 
   return (
-    <li className="group flex items-center gap-3 px-6 py-4 hover:bg-gray-50 transition-colors">
+    <li className="group flex items-center gap-3 px-6 py-4 hover:bg-gray-800/50 transition-colors border-b border-gray-800/50 last:border-b-0">
       {/* Checkbox */}
       <button
         onClick={() => onToggle(todo.id)}
         className={`w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all ${
           todo.completed
-            ? 'bg-gradient-to-br from-indigo-500 to-purple-500 border-indigo-500'
-            : 'border-gray-300 hover:border-indigo-400'
+            ? 'bg-gradient-to-br from-violet-600 to-indigo-600 border-violet-600'
+            : 'border-gray-600 hover:border-violet-500'
         }`}
         aria-label={todo.completed ? 'Mark as incomplete' : 'Mark as complete'}
       >
@@ -69,13 +69,13 @@ export default function TodoItem({ todo, onToggle, onDelete, onEdit }: TodoItemP
                 setIsEditing(false);
               }}
               autoFocus
-              className="w-full text-gray-700 outline-none border-b-2 border-indigo-400 bg-transparent pb-0.5 text-base"
+              className="w-full text-gray-200 outline-none border-b-2 border-violet-500 bg-transparent pb-0.5 text-base"
             />
           </form>
         ) : (
           <span
             className={`block truncate text-base cursor-pointer ${
-              todo.completed ? 'line-through text-gray-400' : 'text-gray-700'
+              todo.completed ? 'line-through text-gray-600' : 'text-gray-200'
             }`}
             onDoubleClick={handleStartEdit}
             title="Double-click to edit"
@@ -90,7 +90,7 @@ export default function TodoItem({ todo, onToggle, onDelete, onEdit }: TodoItemP
         <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
           <button
             onClick={handleStartEdit}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-indigo-500 hover:bg-indigo-50 transition-colors"
+            className="p-1.5 rounded-lg text-gray-600 hover:text-violet-400 hover:bg-violet-900/30 transition-colors"
             aria-label="Edit todo"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -104,7 +104,7 @@ export default function TodoItem({ todo, onToggle, onDelete, onEdit }: TodoItemP
           </button>
           <button
             onClick={() => onDelete(todo.id)}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors"
+            className="p-1.5 rounded-lg text-gray-600 hover:text-red-400 hover:bg-red-900/30 transition-colors"
             aria-label="Delete todo"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

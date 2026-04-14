@@ -16,7 +16,7 @@ export default function TodoList({ todos, onToggle, onDelete, onEdit }: TodoList
   }
 
   return (
-    <ul className="divide-y divide-gray-50">
+    <ul className="divide-y divide-gray-800/50">
       {todos.map((todo) => (
         <TodoItem
           key={todo.id}

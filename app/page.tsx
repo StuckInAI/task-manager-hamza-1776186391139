@@ -1,14 +1,42 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import TodoList from '@/components/TodoList';
 import TodoInput from '@/components/TodoInput';
 import TodoFilter from '@/components/TodoFilter';
 import { Todo, FilterType } from '@/types/index';
 
+const STORAGE_KEY = 'my-todos';
+
+function loadTodos(): Todo[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (!stored) return [];
+    const parsed = JSON.parse(stored);
+    return parsed.map((todo: Todo) => ({
+      ...todo,
+      createdAt: new Date(todo.createdAt)
+    }));
+  } catch {
+    return [];
+  }
+}
+
 export default function Home() {
   const [todos, setTodos] = useState<Todo[]>([]);
   const [filter, setFilter] = useState<FilterType>('all');
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    setTodos(loadTodos());
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+  }, [todos, hydrated]);
 
   const addTodo = (text: string) => {
     if (text.trim() === '') return;
@@ -56,11 +84,11 @@ export default function Home() {
   const completedTodoCount = todos.filter((todo) => todo.completed).length;
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-indigo-100 via-purple-50 to-pink-100 py-12 px-4">
+    <main className="min-h-screen bg-gray-950 py-12 px-4">
       <div className="max-w-lg mx-auto">
         {/* Header */}
         <div className="text-center mb-10">
-          <h1 className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600 mb-2">
+          <h1 className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-indigo-400 mb-2">
             My Todos
           </h1>
           <p className="text-gray-500 text-sm">
@@ -71,7 +99,7 @@ export default function Home() {
         </div>
 
         {/* Card Container */}
-        <div className="bg-white rounded-2xl shadow-xl overflow-hidden">
+        <div className="bg-gray-900 rounded-2xl shadow-2xl shadow-black/50 overflow-hidden border border-gray-800">
           {/* Input */}
           <TodoInput onAdd={addTodo} />
 
@@ -95,14 +123,14 @@ export default function Home() {
 
           {/* Footer */}
           {todos.length > 0 && (
-            <div className="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-between">
-              <span className="text-sm text-gray-400">
+            <div className="px-6 py-4 bg-gray-950 border-t border-gray-800 flex items-center justify-between">
+              <span className="text-sm text-gray-600">
                 {completedTodoCount} completed
               </span>
               {completedTodoCount > 0 && (
                 <button
                   onClick={clearCompleted}
-                  className="text-sm text-red-400 hover:text-red-600 transition-colors font-medium"
+                  className="text-sm text-red-500 hover:text-red-400 transition-colors font-medium"
                 >
                   Clear completed
                 </button>
@@ -113,7 +141,7 @@ export default function Home() {
 
         {/* Empty State */}
         {filteredTodos.length === 0 && todos.length > 0 && (
-          <div className="text-center mt-8 text-gray-400">
+          <div className="text-center mt-8 text-gray-600">
             <p className="text-4xl mb-2">🎉</p>
             <p className="text-sm">
               {filter === 'completed'
@@ -124,7 +152,7 @@ export default function Home() {
         )}
 
         {todos.length === 0 && (
-          <div className="text-center mt-8 text-gray-400">
+          <div className="text-center mt-8 text-gray-600">
             <p className="text-4xl mb-2">✅</p>
             <p className="text-sm">Your todo list is empty. Add a task!</p>
           </div>
